@@ -1,0 +1,42 @@
+.build/
+build/
+.DS_Store
+.env
+server/data/
+research/references/
+
+# Local publication work and generated artifacts
+work/
+**/.build/
+**/build/
+**/DerivedData/
+**/SourcePackages/
+**/__pycache__/
+*.pyc
+*.xcuserstate
+**/xcuserdata/
+
+# Developer-only OAuth, signing and local credentials
+.env.*
+!.env.example
+**/Local.xcconfig
+**/GoogleOAuthClient.json
+**/client_secret*.json
+*.p12
+*.pfx
+*.mobileprovision
+*.provisionprofile
+*.key
+*.pem
+
+# Mail databases, logs and local verification artifacts
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.db-wal
+*.db-shm
+*.log
+ios/release/
+ios/research/
