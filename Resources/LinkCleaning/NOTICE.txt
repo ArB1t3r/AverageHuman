@@ -1,0 +1,9 @@
+ClearURLs Rules (LGPL-3.0)
+Source: https://github.com/ClearURLs/Rules
+Upstream revision inspected: 11086f40512774dcadef54079f1ba023bfacf940
+Upstream data SHA-256: b328d2a5b95b1b23bac2c91342a8deee3f9a3826a5950bf9e28e332ffd94cd2f
+Retrieved: 2026-11-03
+
+Modified by AverageHuman: only selected global campaign/click-ID rules and the global exceptions are included in rules.json. Provider-specific rewriting, redirects, referral marketing and ambiguous parameter rules are omitted. rules.json is the complete human-readable source of this subset; it can be replaced without changing the native cleaning engine. Both LGPL-3.0 and GPL-3.0 license texts accompany it.
+
+The native Swift engine is independently implemented. Rules are bundled, not downloaded at runtime. Additional safeguards preserve authentication, unsubscribe, opaque redirect and signed URLs. No destination requests are made for cleaning.

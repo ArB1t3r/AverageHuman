@@ -1,0 +1,3 @@
+AverageHuman is derived from Nook (MIT), https://github.com/devenbhooshan/nook, commit 7644a9d20b70107d3d4bef505dcd1da8785a61e4. The upstream copyright and license are retained in LICENSE.
+
+EmailDarkAppearance contains adapted pure HSL background/foreground transforms from Dark Reader 4.9.134 (MIT), https://github.com/darkreader/darkreader, published npm tarball https://registry.npmjs.org/darkreader/-/darkreader-4.9.134.tgz. Copyright (c) 2026 Dark Reader Ltd. License retained in Resources/DarkReader-LICENSE.txt and packaged with the app. The full Dark Reader engine is not bundled. Local adaptations preserve already-dark backgrounds, enforce text contrast, cache colors, and apply reversible changes to static email documents.
