@@ -8,7 +8,7 @@ A free, open-source native Gmail client for macOS, with keyboard navigation, spl
 
 Official direct-download and Homebrew installation are being prepared. There is no public release binary yet. Normal users will use the official preconfigured app and sign in with Google; they will not need to create OAuth credentials, build the app or deploy a backend. Do not disable Gatekeeper to run an unofficial package.
 
-[Project website](https://arb1t3r.github.io/AverageHuman/) · [Privacy](https://arb1t3r.github.io/AverageHuman/privacy.html) · Support: dev.ddai@gmail.com
+[Project website](https://averagehuman.email/) · [Privacy](https://averagehuman.email/privacy.html) · Support: dev.ddai@gmail.com
 
 ## What's included
 
