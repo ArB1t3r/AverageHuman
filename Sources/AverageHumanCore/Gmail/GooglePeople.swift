@@ -21,7 +21,7 @@ public protocol PhotoDirectory: Sendable {
     func photoURLs() async throws -> [String: URL]
 }
 
-/// Profile photos from Google: your contacts, "Other contacts" (people you've emailed), and your Workspace directory.
+/// Profile photos from Google: your contacts and "Other contacts" (people you've emailed).
 /// Photos come straight from Google, which already handles the account's mail, so no one new learns who writes to you.
 public struct GooglePeople: PhotoDirectory {
     private let transport: HTTPTransport
@@ -39,11 +39,6 @@ public struct GooglePeople: PhotoDirectory {
         // Saved contacts first: if two sources disagree, the photo you chose wins.
         try await collect("people/me/connections", fields: URLQueryItem(name: "personFields", value: "emailAddresses,photos"), into: &photos)
         try await collect("otherContacts", fields: URLQueryItem(name: "readMask", value: "emailAddresses,photos"), into: &photos)
-        // Only Workspace accounts have a directory; personal Gmail accounts get an error, which is fine.
-        try? await collect(
-            "people:listDirectoryPeople", fields: URLQueryItem(name: "readMask", value: "emailAddresses,photos"),
-            extra: [URLQueryItem(name: "sources", value: "DIRECTORY_SOURCE_TYPE_DOMAIN_PROFILE")], into: &photos
-        )
         return photos
     }
 
@@ -73,9 +68,8 @@ public struct GooglePeople: PhotoDirectory {
     struct Page: Decodable {
         var connections: [Person]?
         var otherContacts: [Person]?
-        var people: [Person]?
         var nextPageToken: String?
-        var everyone: [Person] { (connections ?? []) + (otherContacts ?? []) + (people ?? []) }
+        var everyone: [Person] { (connections ?? []) + (otherContacts ?? []) }
     }
 
     private func collect(_ path: String, fields: URLQueryItem, extra: [URLQueryItem] = [], into photos: inout [String: URL]) async throws {

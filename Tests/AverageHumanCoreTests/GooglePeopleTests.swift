@@ -9,7 +9,7 @@ struct GooglePeopleTests {
         return (GooglePeople(transport: transport, tokens: StaticTokens()), transport)
     }
 
-    @Test func collectsPhotosFromContactsOtherContactsAndTheDirectory() async throws {
+    @Test func collectsPhotosFromContactsAndOtherContactsWithoutDirectoryAccess() async throws {
         let (client, transport) = people([
             .init(200, """
             {"connections": [
@@ -26,7 +26,6 @@ struct GooglePeopleTests {
               {"emailAddresses": [{"value": "cy@example.com"}], "photos": [{"url": "https://lh3/cy"}]}
             ]}
             """),
-            .init(200, #"{"people": [{"emailAddresses": [{"value": "dee@supergrow.ai"}], "photos": [{"url": "https://lh3/dee"}]}]}"#),
         ])
         let photos = try await client.photoURLs()
         #expect(photos == [
@@ -35,13 +34,12 @@ struct GooglePeopleTests {
             "anna@work.com": URL(string: "https://lh3/anna")!,
             "bo@example.com": URL(string: "https://lh3/bo")!,
             "cy@example.com": URL(string: "https://lh3/cy")!,
-            "dee@supergrow.ai": URL(string: "https://lh3/dee")!,
         ])
         let urls = transport.recorded.compactMap(\.url?.absoluteString)
         #expect(urls[0].contains("people/me/connections") && urls[0].contains("personFields=emailAddresses,photos"))
         #expect(urls[1].contains("pageToken=p2"))
         #expect(urls[2].contains("otherContacts") && urls[2].contains("readMask=emailAddresses,photos"))
-        #expect(urls[3].contains("people:listDirectoryPeople") && urls[3].contains("DIRECTORY_SOURCE_TYPE_DOMAIN_PROFILE"))
+        #expect(urls.count == 3)
         #expect(transport.recorded.allSatisfy { $0.value(forHTTPHeaderField: "Authorization") == "Bearer token-0" })
     }
 
@@ -49,7 +47,6 @@ struct GooglePeopleTests {
         let (client, _) = people([
             .init(200, #"{"connections": [{"emailAddresses": [{"value": "bo@example.com"}], "photos": [{"url": "https://lh3/bo"}]}]}"#),
             .init(200, "{}"),
-            .init(400, #"{"error": {"code": 400, "message": "Must be a G Suite domain user."}}"#),
         ])
         #expect(try await client.photoURLs() == ["bo@example.com": URL(string: "https://lh3/bo")!])
     }
@@ -103,7 +100,8 @@ struct GooglePeopleTests {
         )
         let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
         let scope = items.first { $0.name == "scope" }?.value ?? ""
-        #expect(scope.contains("contacts.other.readonly") && scope.contains("contacts.readonly") && scope.contains("directory.readonly"))
+        #expect(!scope.contains("directory.readonly"))
+        #expect(scope.contains("contacts.other.readonly") && scope.contains("contacts.readonly"))
         #expect(items.first { $0.name == "login_hint" }?.value == "deven@supergrow.ai")
     }
 }

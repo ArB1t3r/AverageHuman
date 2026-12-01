@@ -86,10 +86,9 @@ public enum GoogleOAuth {
 
     public static let scopes = [
         "https://www.googleapis.com/auth/gmail.modify", "openid", "email", "profile",
-        // Profile photos for senders: your contacts, the people you've emailed, and your Workspace directory.
+        // Profile photos for senders: your contacts and the people you've emailed.
         "https://www.googleapis.com/auth/contacts.readonly",
         "https://www.googleapis.com/auth/contacts.other.readonly",
-        "https://www.googleapis.com/auth/directory.readonly",
         // Read calendars and let the user explicitly respond to invitations.
         "https://www.googleapis.com/auth/calendar.readonly",
         "https://www.googleapis.com/auth/calendar.events",
